@@ -28,7 +28,6 @@ function StoryPhoto({ id }: { id: StoryPhotoId }) {
   return (
     <figure className={`story-figure story-photo${id === "gathering" ? " story-photo-portrait" : ""}`}>
       <img src={photo.asset.url} alt={photo[language]} loading="lazy" width={photo.width} height={photo.height} />
-      <figcaption>{photo[language]}</figcaption>
     </figure>
   );
 }
