@@ -39,3 +39,4 @@ use the editor.
 - Keep the foundational philosophy in typed bilingual article data and one shared summary block linked to its own content route; this keeps the homepage, organization and framework presentations consistent.
 - Keep interactive philosophy content in typed bilingual data and a dedicated presentation block, with the original essay available in an expandable section; this separates exploration from long-form reading without duplicating shared summaries.
 - Keep FIG. 01 pointer rotation in a bounded pure helper and animate it with spring motion values only for fine mouse pointers without reduced-motion preference; this keeps limits testable and touch reading stable.
+- Keep the founder story in typed data (src/lib/story-content.ts) rendered by one StorySection placed above the philosophy summary on the homepage; chapters stay collapsible to keep the homepage scannable.

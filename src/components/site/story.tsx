@@ -1,0 +1,59 @@
+import { storyChapters, storyStats } from "@/lib/story-content";
+import { useLanguage } from "./language";
+
+export function StorySection() {
+  const { t, language } = useLanguage();
+  return (
+    <section className="story-band" aria-labelledby="story-title">
+      <div className="container">
+        <div className="story-heading">
+          <div className="eyebrow">{t("Câu chuyện của chúng tôi", "Our story")}</div>
+          <h2 id="story-title">
+            {t("Một ước mơ bắt đầu từ những điều rất nhỏ.", "A dream that began with very small things.")}
+          </h2>
+          <p>
+            {t(
+              "Có những ước mơ không bắt đầu bằng việc ta biết mình sẽ trở thành ai. Chúng thường nảy mầm từ một câu hỏi khiến ta tò mò đến mất ngủ, một cuộc gặp gỡ để lại nhiều trăn trở, hay một khoảnh khắc ta nhận ra thế giới quanh mình vẫn còn nhiều điều có thể làm dịu dàng và tốt đẹp hơn.",
+              "Some dreams don't begin with knowing who we will become. They sprout from a question that keeps us up at night, an encounter that leaves us wondering, or a moment when we realise the world around us can still be made gentler and better.",
+            )}
+          </p>
+          <blockquote>
+            {t(
+              "Làm sao để mỗi người đều có cơ hội lớn lên trọn vẹn đúng với con người thật của mình?",
+              "How can every person have the chance to grow fully into who they truly are?",
+            )}
+          </blockquote>
+        </div>
+        <div className="story-stats">
+          {storyStats.map((s) => (
+            <div key={s.value}>
+              <strong>{s.value}</strong>
+              <p>{language === "en" ? s.en : s.vi}</p>
+            </div>
+          ))}
+        </div>
+        <details className="story-chapters">
+          <summary>{t("Đọc trọn câu chuyện — 12 chương", "Read the full story — 12 chapters")}</summary>
+          {language === "en" && (
+            <p className="story-note">The full story is currently available in Vietnamese.</p>
+          )}
+          <div className="story-list">
+            {storyChapters.map((c) => (
+              <details key={c.title} className="story-chapter">
+                <summary>
+                  <span>{t("Hồi", "Act")} {c.act}</span>
+                  {c.title}
+                </summary>
+                <div className="story-body">
+                  {c.p.map((para, i) =>
+                    para.q ? <blockquote key={i}>{para.t}</blockquote> : <p key={i}>{para.t}</p>,
+                  )}
+                </div>
+              </details>
+            ))}
+          </div>
+        </details>
+      </div>
+    </section>
+  );
+}

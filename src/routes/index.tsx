@@ -1,3 +1,4 @@
+import { StorySection } from "@/components/site/story";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -88,6 +89,7 @@ function Index() {
           </a>
         </div>
       </section>
+      <StorySection />
       <PhilosophySection />
       <GapsSection />
       <section className="statement-band">
