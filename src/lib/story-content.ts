@@ -1,5 +1,5 @@
 // Founder story chapters (Vietnamese source text from the "Our Story" document).
-export type StoryParagraph = { q: boolean; t: string };
+export type StoryParagraph = { q: boolean; t: string; figure?: boolean };
 export type StoryChapter = { title: string; act: string; p: StoryParagraph[] };
 
 export const storyStats = [
@@ -76,7 +76,8 @@ export const storyChapters: StoryChapter[] = [
    },
    {
     "q": false,
-    "t": "Bạn là ai? Bạn có đang sống vì chính mình 2 0 6 7 1 2 3 X2 LỢI NHUẬN 100 $ $ KẾ HOẠCH GĐKD TP.MKT Bạn là ai? Sống vì chính mình 2 0 6 7 OKR 1 2 3 1 Câu hỏi neo giữ bản sắc: “Bạn là ai? Bạn có đang sống vì chính mình” Được đóng khung riêng bằng sợi dây kim tuyến bạc ở góc trái — nhắc nhở rằng mọi hành trình vươn ra thế giới đều phải bắt đầu từ sự tỉnh thức với chính bản thân mình."
+    "t": "",
+    "figure": true
    },
    {
     "q": false,
