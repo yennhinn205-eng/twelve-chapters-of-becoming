@@ -1658,16 +1658,10 @@
 .story-chapters > summary { cursor: pointer; font-family: var(--font-serif); font-size: 20px; color: var(--primary); }
 .story-note { margin-top: 12px; font-size: 14px; color: var(--muted-foreground); }
 .story-list { margin-top: 24px; border-top: 1px solid var(--border); }
-.story-chapter { border-bottom: 1px solid var(--border); padding-block: 18px; }
-.story-chapter > summary { cursor: pointer; font-weight: 600; display: flex; gap: 16px; align-items: baseline; }
-.story-chapter > summary span { flex-shrink: 0; font-size: 12px; color: var(--accent); text-transform: uppercase; min-width: 56px; }
-.story-body { max-width: 720px; padding: 12px 0 8px 72px; }
-.story-body p { margin-top: 14px; line-height: 1.8; }
 @media (max-width: 760px) {
   .story-band { padding-block: 64px; }
   .story-heading h2 { font-size: 26px; }
   .story-stats { grid-template-columns: 1fr; gap: 20px; }
-  .story-body { padding-left: 0; }
 }
 .story-figure { margin-top: 28px; }
 .story-figure-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px; margin-top: 12px; }
@@ -1676,3 +1670,34 @@
 .story-figure figcaption strong { display: block; color: var(--primary); font-family: var(--font-serif); font-size: 16px; }
 @media (max-width: 760px) { .story-figure-grid { grid-template-columns: 1fr; } }
 .story-summary { margin-top: 6px; font-weight: 400; font-size: 14px; line-height: 1.6; color: var(--muted-foreground); max-width: 680px; }
+
+/* Story chapter list: editorial reading design */
+.story-act { display: flex; align-items: baseline; gap: 12px; margin-top: 40px; padding-bottom: 10px; border-bottom: 1px solid var(--primary); font-family: var(--font-serif); font-size: 20px; color: var(--primary); }
+.story-act span { font-family: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.story-list > div:first-child .story-act { margin-top: 8px; }
+.story-chapter { border-bottom: 1px solid var(--border); }
+.story-chapter > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 20px; padding: 24px 12px; margin-inline: -12px; border-radius: 8px; transition: background-color 0.2s; }
+.story-chapter > summary::-webkit-details-marker { display: none; }
+.story-chapter > summary:hover { background: color-mix(in oklab, var(--primary) 4%, transparent); }
+.story-num { font-family: var(--font-serif); font-size: 40px; line-height: 1; color: color-mix(in oklab, var(--primary) 35%, transparent); transition: color 0.2s; }
+.story-chapter[open] .story-num, .story-chapter > summary:hover .story-num { color: var(--accent); }
+.story-title { font-family: var(--font-serif); font-size: 21px; line-height: 1.35; font-weight: 500; color: var(--primary); }
+.story-summary { margin-top: 10px; padding-left: 14px; border-left: 2px solid var(--accent); font-family: var(--font-serif); font-style: italic; font-size: 16px; line-height: 1.65; color: var(--foreground); max-width: 640px; }
+.story-cue { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.story-cue svg { transition: transform 0.25s; }
+.story-cue-close { display: none; }
+.story-chapter[open] .story-cue-open { display: none; }
+.story-chapter[open] .story-cue-close { display: inline; }
+.story-chapter[open] .story-cue svg { transform: rotate(45deg); }
+.story-body { max-width: 680px; padding: 4px 0 40px 84px; }
+.story-body p { margin-top: 18px; font-size: 16px; line-height: 1.9; }
+.story-body > p:first-child::first-letter { float: left; font-family: var(--font-serif); font-size: 58px; line-height: 0.9; padding: 6px 10px 0 0; color: var(--accent); }
+.story-body blockquote { margin: 32px 0; padding: 20px 24px; border-left: 3px solid var(--accent); background: color-mix(in oklab, var(--accent) 7%, transparent); border-radius: 0 8px 8px 0; font-size: 19px; line-height: 1.7; }
+@media (max-width: 760px) {
+  .story-chapter > summary { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 20px 8px; margin-inline: -8px; }
+  .story-num { font-size: 28px; }
+  .story-title { font-size: 18px; }
+  .story-summary { font-size: 15px; }
+  .story-body { padding-left: 0; }
+  .story-body blockquote { font-size: 17px; padding: 16px 18px; }
+}

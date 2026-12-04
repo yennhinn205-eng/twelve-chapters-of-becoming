@@ -1,6 +1,14 @@
 import { storyChapters, storyStats } from "@/lib/story-content";
 import { storySummaries } from "@/lib/story-summaries";
+import { Plus } from "lucide-react";
 import { useLanguage } from "./language";
+
+const actNames: Record<string, { vi: string; en: string }> = {
+  I: { vi: "Khởi nguồn", en: "Origins" },
+  II: { vi: "Va chạm đời sống", en: "Meeting real life" },
+  III: { vi: "Hệ tư tưởng", en: "A philosophy takes shape" },
+  IV: { vi: "Sứ mệnh hiện tại", en: "The present mission" },
+};
 import dreamCloseup from "@/assets/dream-drawing-closeup.jpg.asset.json";
 import dreamOverview from "@/assets/dream-drawing-overview.jpg.asset.json";
 
@@ -61,26 +69,50 @@ export function StorySection() {
             <p className="story-note">The full story is currently available in Vietnamese.</p>
           )}
           <div className="story-list">
-            {storyChapters.map((c, ci) => (
-              <details key={c.title} className="story-chapter">
-                <summary>
-                  <span>{t("Hồi", "Act")} {c.act}</span>
-                  <div>
-                    {c.title}
-                    {storySummaries[ci] && (
-                      <p className="story-summary">
-                        {language === "en" ? storySummaries[ci].en : storySummaries[ci].vi}
-                      </p>
-                    )}
-                  </div>
-                </summary>
-                <div className="story-body">
-                  {c.p.map((para, i) =>
-                    para.figure ? <DreamDrawing key={i} /> : para.q ? <blockquote key={i}>{para.t}</blockquote> : <p key={i}>{para.t}</p>,
+            {storyChapters.map((c, ci) => {
+              const [num, ...rest] = c.title.split(". ");
+              const name = rest.join(". ");
+              const act = actNames[c.act];
+              const newAct = ci === 0 || storyChapters[ci - 1]?.act !== c.act;
+              const summary = storySummaries[ci];
+              return (
+                <div key={c.title}>
+                  {newAct && act && (
+                    <div className="story-act">
+                      <span>{t("Hồi", "Act")} {c.act}</span>
+                      {language === "en" ? act.en : act.vi}
+                    </div>
                   )}
+                  <details className="story-chapter">
+                    <summary>
+                      <span className="story-num">{num}</span>
+                      <div className="min-w-0">
+                        <h3 className="story-title">{name}</h3>
+                        {summary && (
+                          <p className="story-summary">{language === "en" ? summary.en : summary.vi}</p>
+                        )}
+                        <span className="story-cue">
+                          <span className="story-cue-open">{t("Đọc chương", "Read chapter")}</span>
+                          <span className="story-cue-close">{t("Thu gọn", "Collapse")}</span>
+                          <Plus size={14} />
+                        </span>
+                      </div>
+                    </summary>
+                    <div className="story-body">
+                      {c.p.map((para, i) =>
+                        para.figure ? (
+                          <DreamDrawing key={i} />
+                        ) : para.q ? (
+                          <blockquote key={i}>{para.t}</blockquote>
+                        ) : (
+                          <p key={i}>{para.t}</p>
+                        ),
+                      )}
+                    </div>
+                  </details>
                 </div>
-              </details>
-            ))}
+              );
+            })}
           </div>
         </details>
       </div>
