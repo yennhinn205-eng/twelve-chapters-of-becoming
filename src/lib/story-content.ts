@@ -78,6 +78,10 @@ export const storyChapters: StoryChapter[] = [
  },
  {
   "title": "02. Bản ước mơ trước giờ xuất phát",
+  "summary": {
+    "vi": "Giữa những nét vẽ về cuộc đời mình mong muốn, cô mang theo một trăn trở: Làm thế nào để mỗi người sống hạnh phúc với chính con người thật của mình?",
+    "en": "Amid drawings of the life she hoped for, she carried a heartfelt question: How can each person live happily as their true self?"
+  },
   "p": [
    {
     "q": false,
