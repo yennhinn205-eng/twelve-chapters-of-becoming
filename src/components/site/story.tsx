@@ -1,4 +1,4 @@
-import { storyChapters, storyStats } from "@/lib/story-content";
+import { storyChapters, storyStats, storyIntroduction } from "@/lib/story-content";
 import { storySummaries } from "@/lib/story-summaries";
 import { Plus } from "lucide-react";
 import { useLanguage } from "./language";
@@ -40,20 +40,11 @@ export function StorySection() {
         <div className="story-heading">
           <div className="eyebrow">{t("Câu chuyện của chúng tôi", "Our story")}</div>
           <h2 id="story-title">
-            {t("Một ước mơ bắt đầu từ những điều rất nhỏ.", "A dream that began with very small things.")}
+            {storyIntroduction.title[language]}
           </h2>
-          <p>
-            {t(
-              "Có những ước mơ không bắt đầu bằng việc ta biết mình sẽ trở thành ai. Chúng thường nảy mầm từ một câu hỏi khiến ta tò mò đến mất ngủ, một cuộc gặp gỡ để lại nhiều trăn trở, hay một khoảnh khắc ta nhận ra thế giới quanh mình vẫn còn nhiều điều có thể làm dịu dàng và tốt đẹp hơn.",
-              "Some dreams don't begin with knowing who we will become. They sprout from a question that keeps us up at night, an encounter that leaves us wondering, or a moment when we realise the world around us can still be made gentler and better.",
-            )}
-          </p>
-          <blockquote>
-            {t(
-              "Làm sao để mỗi người đều có cơ hội lớn lên trọn vẹn đúng với con người thật của mình?",
-              "How can every person have the chance to grow fully into who they truly are?",
-            )}
-          </blockquote>
+          {storyIntroduction.paragraphs.map((paragraph, index) => (
+            <p key={index}>{paragraph[language]}</p>
+          ))}
         </div>
         <div className="story-stats">
           {storyStats.map((s) => (
@@ -74,7 +65,7 @@ export function StorySection() {
               const name = rest.join(". ");
               const act = actNames[c.act];
               const newAct = ci === 0 || storyChapters[ci - 1]?.act !== c.act;
-              const summary = storySummaries[ci];
+              const summary = c.summary ?? storySummaries[ci];
               return (
                 <div key={c.title}>
                   {newAct && act && (

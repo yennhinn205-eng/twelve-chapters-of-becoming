@@ -1,20 +1,45 @@
 // Founder story chapters (Vietnamese source text from the "Our Story" document).
 export type StoryParagraph = { q: boolean; t: string; figure?: boolean };
-export type StoryChapter = { title: string; act: string; p: StoryParagraph[] };
+export type StoryChapter = { title: string; act: string; p: StoryParagraph[]; summary?: { vi: string; en: string } };
+
+export const storyIntroduction = {
+  title: {
+    vi: "Từ trăn trở tuổi thơ đến một kiến trúc giáo dục toàn diện",
+    en: "From childhood questions to a holistic educational architecture",
+  },
+  paragraphs: [
+    {
+      vi: "Life Skills & Human Development Education không ra đời từ một bản kế hoạch kinh doanh trên giấy, mà bắt đầu từ một câu hỏi rất thật của một cô nhóc năm xưa: “Tại sao mỗi đứa trẻ có một cách học và một nhịp lớn lên khác nhau, nhưng thế giới lại thường đo lường tất cả bằng cùng một khuôn mẫu?”",
+      en: "Life Skills & Human Development Education did not begin with a business plan on paper, but with a heartfelt question from a little girl years ago: “Why does every child have a different way of learning and a different pace of growing, yet the world so often measures everyone against the same template?”",
+    },
+    {
+      vi: "Sứ mệnh này không đến từ những lý thuyết xa vời. Nó khởi nguồn từ trải nghiệm thực tế của người sáng lập — từ hình ảnh một cô bé lớn lên giữa mái ấm cưu mang những đứa trẻ khó khăn, cơ nhỡ, mang theo nỗi trăn trở về sự khác biệt trong cách mỗi con người tiếp nhận tri thức, cho đến hành trình bước qua hàng trăm doanh nghiệp để thấu hiểu gốc rễ của năng lực con người.",
+      en: "This mission does not come from distant theories. It is rooted in the founder’s lived experience — from a little girl growing up in a home that sheltered children facing hardship and without support, wondering about the different ways people absorb knowledge, to a journey through hundreds of businesses to understand the roots of human capability.",
+    },
+    {
+      vi: "Chúng tôi sáng lập tổ chức này để trả lời câu hỏi đó cho cả người trẻ và những người đang trưởng thành hôm nay — bằng cách kiến tạo một nền tảng giáo dục giúp mỗi người nhận diện dấu ấn độc bản (Genius), nuôi dưỡng nội lực từ bên trong và đủ bản lĩnh để tự chủ định hướng cuộc đời mình.",
+      en: "We founded this organization to answer that question for young people and those continuing to grow today — by creating an educational foundation that helps each person recognize their unique signature (Genius), nurture inner strength, and develop the courage to direct their own life with autonomy.",
+    },
+  ],
+};
 
 export const storyStats = [
-  { value: "16", vi: "Doanh nghiệp trực tiếp làm việc qua nhiều vai trò từ Sales Admin, Marketing, R&D đến Nhân sự và Giám đốc Sáng tạo.", en: "Companies worked in directly, across roles from Sales Admin, Marketing and R&D to HR and Creative Director." },
-  { value: "52+", vi: "Mô hình kinh doanh nghiên cứu đa lĩnh vực được phân tích sâu về cấu trúc tổ chức và cách vận hành nguồn lực.", en: "Business models across industries analysed in depth for organisational structure and resource operations." },
-  { value: "300", vi: "Nhà sáng lập startup trò chuyện để lắng nghe những bài toán thực tế về con người, ý tưởng và sự phát triển.", en: "Startup founders listened to about real challenges of people, ideas and growth." },
+  { value: "16", vi: "Doanh nghiệp trực tiếp làm việc", en: "Companies worked in directly" },
+  { value: "52+", vi: "Mô hình kinh doanh nghiên cứu đa lĩnh vực", en: "Business models studied across industries" },
+  { value: "300", vi: "Nhà sáng lập startup trò chuyện", en: "Startup founders spoken with" },
 ];
 
 export const storyChapters: StoryChapter[] = [
  {
   "title": "01. Những năm tháng đầu đời",
+  "summary": {
+    "vi": "Giữa những nhọc nhằn tuổi thơ, mái ấm chùa — nơi cưu mang và nâng đỡ những trẻ em khó khăn, không nơi nương tựa — đã nuôi dưỡng trong cô niềm vui sẻ chia tri thức và sự trăn trở về cách học riêng của mỗi đứa trẻ.",
+    "en": "Amid childhood hardships, the temple’s home — sheltering and supporting children facing difficulty and with nowhere to turn — nurtured her joy in sharing knowledge and her curiosity about each child’s own way of learning."
+  },
   "p": [
    {
     "q": false,
-    "t": "Tuổi thơ của cô gắn với những ngày đi về giữa gia đình, trường học và một ngôi chùa cũng là mái ấm nhân đạo. Gia đình vốn không dư dả, cha cô lại gặp tai nạn nên mất khả năng lao động nặng. Những biến cố ấy giúp cô sớm hiểu rằng cuộc sống không phải lúc nào cũng diễn ra theo cách mình mong muốn."
+    "t": "Tuổi thơ của cô gắn với gia đình và một ngôi chùa — mái ấm cưu mang và nâng đỡ những trẻ em khó khăn, không nơi nương tựa. Gia đình vốn không dư dả, cha cô lại gặp tai nạn nên mất khả năng lao động nặng. Những biến cố ấy giúp cô sớm hiểu rằng cuộc sống không phải lúc nào cũng diễn ra theo cách mình mong muốn."
    },
    {
     "q": false,
