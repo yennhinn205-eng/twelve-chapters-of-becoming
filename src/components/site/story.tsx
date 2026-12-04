@@ -9,8 +9,8 @@ function DreamDrawing() {
     <figure className="story-figure">
       <div className="eyebrow">{t("Hiện vật lưu giữ • Tư liệu gốc", "Kept artefact • Original document")}</div>
       <div className="story-figure-grid">
-        <img src={dreamOverview.url} alt={t("Toàn cảnh bản vẽ ước mơ thủ công", "Full view of the hand-made dream drawing")} loading="lazy" width={1920} height={1440} />
         <img src={dreamCloseup.url} alt={t("Cận cảnh câu hỏi: Bạn là ai? Bạn có đang sống vì chính mình", "Close-up of the question: Who are you? Are you living for yourself?")} loading="lazy" width={591} height={737} />
+        <img src={dreamOverview.url} alt={t("Toàn cảnh bản vẽ ước mơ thủ công", "Full view of the hand-made dream drawing")} loading="lazy" width={1920} height={1440} />
       </div>
       <figcaption>
         <strong>{t("Câu hỏi neo giữ bản sắc: “Bạn là ai? Bạn có đang sống vì chính mình”", "The anchoring question: “Who are you? Are you living for yourself?”")}</strong>
