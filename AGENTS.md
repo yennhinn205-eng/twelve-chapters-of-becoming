@@ -40,3 +40,4 @@ use the editor.
 - Keep interactive philosophy content in typed bilingual data and a dedicated presentation block, with the original essay available in an expandable section; this separates exploration from long-form reading without duplicating shared summaries.
 - Keep FIG. 01 pointer rotation in a bounded pure helper and animate it with spring motion values only for fine mouse pointers without reduced-motion preference; this keeps limits testable and touch reading stable.
 - Keep the founder story in typed data (src/lib/story-content.ts) rendered by one StorySection placed above the philosophy summary on the homepage; chapters stay collapsible to keep the homepage scannable.
+- Chapter summaries are pre-generated once with the AI Gateway (scripts/summarize-story.ts → src/lib/story-summaries.ts), not at page load; avoids per-visit model cost and latency. Re-run the script when chapter text changes.

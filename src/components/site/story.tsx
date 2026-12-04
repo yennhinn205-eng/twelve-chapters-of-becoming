@@ -1,4 +1,5 @@
 import { storyChapters, storyStats } from "@/lib/story-content";
+import { storySummaries } from "@/lib/story-summaries";
 import { useLanguage } from "./language";
 import dreamCloseup from "@/assets/dream-drawing-closeup.jpg.asset.json";
 import dreamOverview from "@/assets/dream-drawing-overview.jpg.asset.json";
@@ -60,11 +61,18 @@ export function StorySection() {
             <p className="story-note">The full story is currently available in Vietnamese.</p>
           )}
           <div className="story-list">
-            {storyChapters.map((c) => (
+            {storyChapters.map((c, ci) => (
               <details key={c.title} className="story-chapter">
                 <summary>
                   <span>{t("Hồi", "Act")} {c.act}</span>
-                  {c.title}
+                  <div>
+                    {c.title}
+                    {storySummaries[ci] && (
+                      <p className="story-summary">
+                        {language === "en" ? storySummaries[ci].en : storySummaries[ci].vi}
+                      </p>
+                    )}
+                  </div>
                 </summary>
                 <div className="story-body">
                   {c.p.map((para, i) =>

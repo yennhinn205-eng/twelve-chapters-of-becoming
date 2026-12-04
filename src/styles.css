@@ -1675,3 +1675,4 @@
 .story-figure figcaption { margin-top: 12px; font-size: 14px; line-height: 1.7; color: var(--muted-foreground); }
 .story-figure figcaption strong { display: block; color: var(--primary); font-family: var(--font-serif); font-size: 16px; }
 @media (max-width: 760px) { .story-figure-grid { grid-template-columns: 1fr; } }
+.story-summary { margin-top: 6px; font-weight: 400; font-size: 14px; line-height: 1.6; color: var(--muted-foreground); max-width: 680px; }
