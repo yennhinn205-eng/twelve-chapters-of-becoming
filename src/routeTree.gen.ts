@@ -10,33 +10,195 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as CommunityRouteImport } from './routes/community'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CoursesRouteImport } from './routes/courses'
+import { Route as DisclaimerRouteImport } from './routes/disclaimer'
+import { Route as FrameworkRouteImport } from './routes/framework'
+import { Route as KnowledgeRouteImport } from './routes/knowledge'
+import { Route as LearningRouteImport } from './routes/learning'
+import { Route as PhilosophyRouteImport } from './routes/philosophy'
+import { Route as CoursesUnderstandingYourselfRouteImport } from './routes/courses_.understanding-yourself'
+import { Route as FrameworkHumanDevelopmentRouteImport } from './routes/framework_.human-development'
+import { Route as FrameworkLifeSkillsRouteImport } from './routes/framework_.life-skills'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommunityRoute = CommunityRouteImport.update({
+  id: '/community',
+  path: '/community',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoursesRoute = CoursesRouteImport.update({
+  id: '/courses',
+  path: '/courses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DisclaimerRoute = DisclaimerRouteImport.update({
+  id: '/disclaimer',
+  path: '/disclaimer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FrameworkRoute = FrameworkRouteImport.update({
+  id: '/framework',
+  path: '/framework',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KnowledgeRoute = KnowledgeRouteImport.update({
+  id: '/knowledge',
+  path: '/knowledge',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearningRoute = LearningRouteImport.update({
+  id: '/learning',
+  path: '/learning',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PhilosophyRoute = PhilosophyRouteImport.update({
+  id: '/philosophy',
+  path: '/philosophy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoursesUnderstandingYourselfRoute =
+  CoursesUnderstandingYourselfRouteImport.update({
+    id: '/courses_/understanding-yourself',
+    path: '/courses/understanding-yourself',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const FrameworkHumanDevelopmentRoute =
+  FrameworkHumanDevelopmentRouteImport.update({
+    id: '/framework_/human-development',
+    path: '/framework/human-development',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const FrameworkLifeSkillsRoute = FrameworkLifeSkillsRouteImport.update({
+  id: '/framework_/life-skills',
+  path: '/framework/life-skills',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/community': typeof CommunityRoute
+  '/contact': typeof ContactRoute
+  '/courses': typeof CoursesRoute
+  '/disclaimer': typeof DisclaimerRoute
+  '/framework': typeof FrameworkRoute
+  '/knowledge': typeof KnowledgeRoute
+  '/learning': typeof LearningRoute
+  '/philosophy': typeof PhilosophyRoute
+  '/courses/understanding-yourself': typeof CoursesUnderstandingYourselfRoute
+  '/framework/human-development': typeof FrameworkHumanDevelopmentRoute
+  '/framework/life-skills': typeof FrameworkLifeSkillsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/community': typeof CommunityRoute
+  '/contact': typeof ContactRoute
+  '/courses': typeof CoursesRoute
+  '/disclaimer': typeof DisclaimerRoute
+  '/framework': typeof FrameworkRoute
+  '/knowledge': typeof KnowledgeRoute
+  '/learning': typeof LearningRoute
+  '/philosophy': typeof PhilosophyRoute
+  '/courses/understanding-yourself': typeof CoursesUnderstandingYourselfRoute
+  '/framework/human-development': typeof FrameworkHumanDevelopmentRoute
+  '/framework/life-skills': typeof FrameworkLifeSkillsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/community': typeof CommunityRoute
+  '/contact': typeof ContactRoute
+  '/courses': typeof CoursesRoute
+  '/disclaimer': typeof DisclaimerRoute
+  '/framework': typeof FrameworkRoute
+  '/knowledge': typeof KnowledgeRoute
+  '/learning': typeof LearningRoute
+  '/philosophy': typeof PhilosophyRoute
+  '/courses_/understanding-yourself': typeof CoursesUnderstandingYourselfRoute
+  '/framework_/human-development': typeof FrameworkHumanDevelopmentRoute
+  '/framework_/life-skills': typeof FrameworkLifeSkillsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/community'
+    | '/contact'
+    | '/courses'
+    | '/disclaimer'
+    | '/framework'
+    | '/knowledge'
+    | '/learning'
+    | '/philosophy'
+    | '/courses/understanding-yourself'
+    | '/framework/human-development'
+    | '/framework/life-skills'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/community'
+    | '/contact'
+    | '/courses'
+    | '/disclaimer'
+    | '/framework'
+    | '/knowledge'
+    | '/learning'
+    | '/philosophy'
+    | '/courses/understanding-yourself'
+    | '/framework/human-development'
+    | '/framework/life-skills'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/community'
+    | '/contact'
+    | '/courses'
+    | '/disclaimer'
+    | '/framework'
+    | '/knowledge'
+    | '/learning'
+    | '/philosophy'
+    | '/courses_/understanding-yourself'
+    | '/framework_/human-development'
+    | '/framework_/life-skills'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  CommunityRoute: typeof CommunityRoute
+  ContactRoute: typeof ContactRoute
+  CoursesRoute: typeof CoursesRoute
+  DisclaimerRoute: typeof DisclaimerRoute
+  FrameworkRoute: typeof FrameworkRoute
+  KnowledgeRoute: typeof KnowledgeRoute
+  LearningRoute: typeof LearningRoute
+  PhilosophyRoute: typeof PhilosophyRoute
+  CoursesUnderstandingYourselfRoute: typeof CoursesUnderstandingYourselfRoute
+  FrameworkHumanDevelopmentRoute: typeof FrameworkHumanDevelopmentRoute
+  FrameworkLifeSkillsRoute: typeof FrameworkLifeSkillsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +210,107 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/community': {
+      id: '/community'
+      path: '/community'
+      fullPath: '/community'
+      preLoaderRoute: typeof CommunityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/courses': {
+      id: '/courses'
+      path: '/courses'
+      fullPath: '/courses'
+      preLoaderRoute: typeof CoursesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/disclaimer': {
+      id: '/disclaimer'
+      path: '/disclaimer'
+      fullPath: '/disclaimer'
+      preLoaderRoute: typeof DisclaimerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/framework': {
+      id: '/framework'
+      path: '/framework'
+      fullPath: '/framework'
+      preLoaderRoute: typeof FrameworkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/knowledge': {
+      id: '/knowledge'
+      path: '/knowledge'
+      fullPath: '/knowledge'
+      preLoaderRoute: typeof KnowledgeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learning': {
+      id: '/learning'
+      path: '/learning'
+      fullPath: '/learning'
+      preLoaderRoute: typeof LearningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/philosophy': {
+      id: '/philosophy'
+      path: '/philosophy'
+      fullPath: '/philosophy'
+      preLoaderRoute: typeof PhilosophyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/courses_/understanding-yourself': {
+      id: '/courses_/understanding-yourself'
+      path: '/courses/understanding-yourself'
+      fullPath: '/courses/understanding-yourself'
+      preLoaderRoute: typeof CoursesUnderstandingYourselfRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/framework_/human-development': {
+      id: '/framework_/human-development'
+      path: '/framework/human-development'
+      fullPath: '/framework/human-development'
+      preLoaderRoute: typeof FrameworkHumanDevelopmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/framework_/life-skills': {
+      id: '/framework_/life-skills'
+      path: '/framework/life-skills'
+      fullPath: '/framework/life-skills'
+      preLoaderRoute: typeof FrameworkLifeSkillsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  CommunityRoute: CommunityRoute,
+  ContactRoute: ContactRoute,
+  CoursesRoute: CoursesRoute,
+  DisclaimerRoute: DisclaimerRoute,
+  FrameworkRoute: FrameworkRoute,
+  KnowledgeRoute: KnowledgeRoute,
+  LearningRoute: LearningRoute,
+  PhilosophyRoute: PhilosophyRoute,
+  CoursesUnderstandingYourselfRoute: CoursesUnderstandingYourselfRoute,
+  FrameworkHumanDevelopmentRoute: FrameworkHumanDevelopmentRoute,
+  FrameworkLifeSkillsRoute: FrameworkLifeSkillsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,0 +1,2 @@
+[{"capability":"code","source":"github","outcome":"migrate","status":"done","next_action":"none"},
+{"capability":"database/auth/integrations","source":"github","outcome":"none detected","status":"n/a","next_action":"none"}]
