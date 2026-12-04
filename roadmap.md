@@ -1,4 +1,5 @@
 # Website delivery
+- [x] Add the three supplied childhood photos beside relevant passages in chapters 01 and 09.
 - [x] Update bilingual homepage copy, framed FIG. 01 image and accessible spring pointer tilt; verify desktop and mobile.
 - [x] Integrate the supplied interactive philosophy page with bilingual pillars, comparison, reflective principles and existing navigation.
 - [x] Build bilingual public pages and precise gaps section from supplied briefs.

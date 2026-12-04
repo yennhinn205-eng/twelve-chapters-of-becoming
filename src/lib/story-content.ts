@@ -1,5 +1,6 @@
 // Founder story chapters (Vietnamese source text from the "Our Story" document).
-export type StoryParagraph = { q: boolean; t: string; figure?: boolean };
+export type StoryPhotoId = "temple" | "gathering" | "smiles";
+export type StoryParagraph = { q: boolean; t: string; figure?: boolean; photo?: StoryPhotoId };
 export type StoryChapter = { title: string; act: string; p: StoryParagraph[]; summary?: { vi: string; en: string } };
 
 export const storyIntroduction = {
@@ -43,7 +44,8 @@ export const storyChapters: StoryChapter[] = [
    },
    {
     "q": false,
-    "t": "Nhưng nếu hỏi điều gì ở lại sâu đậm nhất trong ký ức tuổi thơ, có lẽ không chỉ là những nhọc nhằn của gia đình, mà là những buổi chiều gắn bó với mái ấm chùa."
+    "t": "Nhưng nếu hỏi điều gì ở lại sâu đậm nhất trong ký ức tuổi thơ, có lẽ không chỉ là những nhọc nhằn của gia đình, mà là những buổi chiều gắn bó với mái ấm chùa.",
+    "photo": "temple"
    },
    {
     "q": false,
@@ -51,7 +53,8 @@ export const storyChapters: StoryChapter[] = [
    },
    {
     "q": false,
-    "t": "Chính từ những cuộc trò chuyện giản dị như vậy, cô bắt đầu cảm nhận được sự ấm áp của việc kết nối và sẻ chia tri thức."
+    "t": "Chính từ những cuộc trò chuyện giản dị như vậy, cô bắt đầu cảm nhận được sự ấm áp của việc kết nối và sẻ chia tri thức.",
+    "photo": "gathering"
    },
    {
     "q": false,
@@ -372,7 +375,8 @@ export const storyChapters: StoryChapter[] = [
    },
    {
     "q": false,
-    "t": "Ngày trước, câu hỏi ấy hiện lên trong ánh mắt cô bé ngồi kể chuyện cho các em nhỏ ở mái ấm chùa."
+    "t": "Ngày trước, câu hỏi ấy hiện lên trong ánh mắt cô bé ngồi kể chuyện cho các em nhỏ ở mái ấm chùa.",
+    "photo": "smiles"
    },
    {
     "q": false,

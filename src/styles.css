@@ -1664,6 +1664,9 @@
   .story-stats { grid-template-columns: 1fr; gap: 20px; }
 }
 .story-figure { margin-top: 28px; }
+.story-photo { margin-bottom: 28px; }
+.story-photo img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border); }
+.story-photo-portrait { max-width: 420px; }
 .story-figure-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px; margin-top: 12px; }
 .story-figure-grid img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }
 .story-figure figcaption { margin-top: 12px; font-size: 14px; line-height: 1.7; color: var(--muted-foreground); }

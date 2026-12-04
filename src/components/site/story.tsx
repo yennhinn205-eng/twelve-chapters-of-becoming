@@ -1,4 +1,8 @@
-import { storyChapters, storyStats, storyIntroduction } from "@/lib/story-content";
+import { storyChapters, storyStats, storyIntroduction, type StoryPhotoId } from "@/lib/story-content";
+import { Fragment } from "react";
+import childrenTemple from "@/assets/children-temple.jpg.asset.json";
+import childrenGathering from "@/assets/children-gathering.jpg.asset.json";
+import childrenSmiles from "@/assets/children-smiles.jpg.asset.json";
 import { storySummaries } from "@/lib/story-summaries";
 import { Plus } from "lucide-react";
 import { useLanguage } from "./language";
@@ -11,6 +15,23 @@ const actNames: Record<string, { vi: string; en: string }> = {
 };
 import dreamCloseup from "@/assets/dream-drawing-closeup.jpg.asset.json";
 import dreamOverview from "@/assets/dream-drawing-overview.jpg.asset.json";
+
+const storyPhotos = {
+  temple: { asset: childrenTemple, width: 720, height: 549, vi: "Các em nhỏ quây quần trong không gian chùa.", en: "Children gathered inside the temple." },
+  gathering: { asset: childrenGathering, width: 720, height: 960, vi: "Một khoảnh khắc các em nhỏ ngồi cùng nhau.", en: "A moment of children sitting together." },
+  smiles: { asset: childrenSmiles, width: 615, height: 496, vi: "Những nụ cười và nét hồn nhiên của các em nhỏ.", en: "The children’s smiles and playful expressions." },
+} satisfies Record<StoryPhotoId, { asset: { url: string }; width: number; height: number; vi: string; en: string }>;
+
+function StoryPhoto({ id }: { id: StoryPhotoId }) {
+  const { language } = useLanguage();
+  const photo = storyPhotos[id];
+  return (
+    <figure className={`story-figure story-photo${id === "gathering" ? " story-photo-portrait" : ""}`}>
+      <img src={photo.asset.url} alt={photo[language]} loading="lazy" width={photo.width} height={photo.height} />
+      <figcaption>{photo[language]}</figcaption>
+    </figure>
+  );
+}
 
 function DreamDrawing() {
   const { t } = useLanguage();
@@ -90,15 +111,18 @@ export function StorySection() {
                       </div>
                     </summary>
                     <div className="story-body">
-                      {c.p.map((para, i) =>
-                        para.figure ? (
-                          <DreamDrawing key={i} />
-                        ) : para.q ? (
-                          <blockquote key={i}>{para.t}</blockquote>
-                        ) : (
-                          <p key={i}>{para.t}</p>
-                        ),
-                      )}
+                      {c.p.map((para, i) => (
+                        <Fragment key={i}>
+                          {para.figure ? (
+                            <DreamDrawing />
+                          ) : para.q ? (
+                            <blockquote>{para.t}</blockquote>
+                          ) : (
+                            <p>{para.t}</p>
+                          )}
+                          {para.photo && <StoryPhoto id={para.photo} />}
+                        </Fragment>
+                      ))}
                     </div>
                   </details>
                 </div>
