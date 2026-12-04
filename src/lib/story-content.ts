@@ -44,8 +44,7 @@ export const storyChapters: StoryChapter[] = [
    },
    {
     "q": false,
-    "t": "Nhưng nếu hỏi điều gì ở lại sâu đậm nhất trong ký ức tuổi thơ, có lẽ không chỉ là những nhọc nhằn của gia đình, mà là những buổi chiều gắn bó với mái ấm chùa.",
-    "photo": "temple"
+    "t": "Nhưng nếu hỏi điều gì ở lại sâu đậm nhất trong ký ức tuổi thơ, có lẽ không chỉ là những nhọc nhằn của gia đình, mà là những buổi chiều gắn bó với mái ấm chùa."
    },
    {
     "q": false,

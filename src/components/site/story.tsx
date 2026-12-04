@@ -66,6 +66,7 @@ export function StorySection() {
           {storyIntroduction.paragraphs.map((paragraph, index) => (
             <p key={index}>{paragraph[language]}</p>
           ))}
+          <StoryPhoto id="temple" />
         </div>
         <div className="story-stats">
           {storyStats.map((s) => (
