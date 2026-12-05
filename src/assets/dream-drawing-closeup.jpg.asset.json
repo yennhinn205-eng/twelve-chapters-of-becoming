@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "1e595389-a464-4282-8962-0646b8c2d6a7",
-  "project_id": "b51caa73-3df2-4f75-adf7-a1146d7a43a6",
-  "url": "/__l5e/assets-v1/1e595389-a464-4282-8962-0646b8c2d6a7/dream-drawing-closeup.jpg",
-  "r2_key": "a/v1/b51caa73-3df2-4f75-adf7-a1146d7a43a6/1e595389-a464-4282-8962-0646b8c2d6a7/dream-drawing-closeup.jpg",
-  "original_filename": "dream-drawing-closeup.jpg",
-  "size": 57721,
   "content_type": "image/jpeg",
-  "created_at": "2026-12-04T13:55:21Z"
+  "created_at": "2026-12-04T13:55:21Z",
+  "original_filename": "dream-drawing-closeup.jpg",
+  "project_id": "b45f85b1-c00f-4c5e-9f3d-b329abf1311f",
+  "r2_key": "a/v1/b45f85b1-c00f-4c5e-9f3d-b329abf1311f/1e595389-a464-4282-8962-0646b8c2d6a7/dream-drawing-closeup.jpg",
+  "size": 57721,
+  "url": "/__l5e/assets-v1/1e595389-a464-4282-8962-0646b8c2d6a7/dream-drawing-closeup.jpg",
+  "version": 1
 }

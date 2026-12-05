@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "8eb1f9b1-db99-494f-8ce2-969523f1e1b2",
-  "project_id": "b51caa73-3df2-4f75-adf7-a1146d7a43a6",
-  "url": "/__l5e/assets-v1/8eb1f9b1-db99-494f-8ce2-969523f1e1b2/human-capability-architecture.png",
-  "r2_key": "a/v1/b51caa73-3df2-4f75-adf7-a1146d7a43a6/8eb1f9b1-db99-494f-8ce2-969523f1e1b2/human-capability-architecture.png",
-  "original_filename": "human-capability-architecture.png",
-  "size": 1791115,
   "content_type": "image/png",
-  "created_at": "2026-12-04T13:49:42Z"
+  "created_at": "2026-12-04T13:49:42Z",
+  "original_filename": "human-capability-architecture.png",
+  "project_id": "b45f85b1-c00f-4c5e-9f3d-b329abf1311f",
+  "r2_key": "a/v1/b45f85b1-c00f-4c5e-9f3d-b329abf1311f/8eb1f9b1-db99-494f-8ce2-969523f1e1b2/human-capability-architecture.png",
+  "size": 1791115,
+  "url": "/__l5e/assets-v1/8eb1f9b1-db99-494f-8ce2-969523f1e1b2/human-capability-architecture.png",
+  "version": 1
 }
