@@ -2,11 +2,11 @@
 // and writes them to src/lib/story-summaries.ts. Run: bun scripts/summarize-story.ts
 import { streamResponse } from "@lovable.dev/ai-gateway";
 import { writeFileSync } from "node:fs";
-import { storyChapters } from "../src/lib/story-content";
+import { storyBlockText, storyChapters } from "../src/lib/story-content";
 
 const out: { vi: string; en: string }[] = [];
 for (const c of storyChapters) {
-  const body = c.p.filter((p) => !p.figure).map((p) => p.t).join("\n\n");
+  const body = c.blocks.map(storyBlockText).filter(Boolean).join("\n\n");
   const stream = await streamResponse({
     model: "openai/gpt-6.1-sol",
     instructions:
